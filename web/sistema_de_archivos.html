@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Archivos</title>
+    <link rel="stylesheet" href="css/estilos3.css">
+</head>
+<body>
+    <div class="encabezado">
+        <img src="images/1.png" alt="Logo Centro de Servicios" class="logo">
+        <div class="titulo-institucional">
+            <h2>Centro de Servicios Judiciales</h2>
+            <h3>Sistema Penal Acusatorio</h3>
+            <h3>Cúcuta, N. de S.</h3>
+        </div>
+    </div>
+
+    <div class="formulario">
+        <h1>Sistema de Archivos Centro de Servicios</h1>
+
+        <form id="registroForm">
+            <label for="identificacion">Identificación:</label>
+            <input type="text" name="identificacion" id="identificacion" required minlength="6" maxlength="20">
+
+            <label for="nombre">Nombre Completo:</label>
+            <input type="text" name="nombre" id="nombre" required minlength="2">
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required>
+
+            <label for="password">Contraseña:</label>
+            <input type="password" name="password" id="password" required minlength="6">
+
+            <label for="passwordConfirmed">Confirmar Contraseña:</label>
+            <input type="password" name="passwordConfirmed" id="passwordConfirmed" required>
+
+            <label for="perfil">Perfil:</label>
+            <select id="perfil" required>
+                <option value="">Seleccione un perfil</option>
+                <option value="ADMINISTRADOR">Administrador</option>
+                <option value="USUARIO">Usuario</option>
+                <option value="ASISTENTE">Asistente</option>
+            </select>
+        </form>
+
+        <div id="mensajeRegistro" style="margin: 15px 0; padding: 10px; border-radius: 5px; display: none;"></div>
+
+        <div class="menu">
+            <button type="submit" onclick="guardarUsuario()">Guardar</button>
+            <button type="button" onclick="regresar()">Regresar</button>
+            <button type="button" onclick="salir()">Salir</button>
+        </div>
+    </div>
+
+    <script src="js/registro.js"></script>
+</body>
+</html>

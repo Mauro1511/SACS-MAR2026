@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>S.A.C.S</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="encabezado">
+      <img src="images/2.png">
+    <div>
+      <h2>Rama Judicial<br>Consejo Superior de la Judicatura<br>República de Colombia</h2>
+    </div>
+  </div>
+
+  <div class="formulario">
+    <h1>SISTEMA DE ARCHIVO CENTRO DE SERVICIOS<br><span>S.A.C.S</span></h1>
+
+    <form id="loginForm">
+      <label for="usuario">Usuario (ID o Email):</label>
+      <input type="text" id="usuario" name="usuario" required placeholder="Tu identificación o email">
+
+      <label for="clave">Contraseña:</label>
+      <input type="password" id="clave" name="clave" required placeholder="Tu contraseña">
+
+      <div class="botones">
+        <button type="submit">Ingresar</button>
+        <button type="button" onclick="irARegistro()">Registrar</button>
+        <button type="button" onclick="salir()">Salir</button>
+      </div>
+    </form>
+
+    <div id="mensaje" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+
+    <p class="pie">
+      Av. Gran Colombia Palacio de Justicia Piso 2 Bloque A, Cúcuta<br>
+      Teléfono: 5745937 Telefax: 5753805<br>
+      Correo: censerjipcuc@cendoj.ramajudicial.gov.co
+    </p>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
