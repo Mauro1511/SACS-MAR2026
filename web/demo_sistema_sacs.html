@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Sistema S.A.C.S - Funcionalidades</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #003366 0%, #0055aa 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #003366;
+            background: #f8f9fa;
+        }
+        .section h2 {
+            color: #003366;
+            margin-top: 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+        }
+        .feature-card h3 {
+            color: #003366;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        .feature-card h3::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .demo-button {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        .demo-button:hover {
+            transform: translateY(-2px);
+        }
+        .resultados {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            white-space: pre-line;
+            display: none;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Sistema S.A.C.S</h1>
+            <p>Sistema de Archivo Centro de Servicios - Rama Judicial de Colombia</p>
+            <p>Evidencia: GA7-220501096-AA2-EV01</p>
+        </div>
+        
+        <div class="content">
+            <!-- Estadísticas del Sistema -->
+            <div class="section">
+                <h2>📊 Estadísticas del Proyecto</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Clases Java</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Tablas BD</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Métodos CRUD</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Funcionalidades</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operaciones CRUD -->
+            <div class="section">
+                <h2>🔧 Operaciones CRUD Implementadas</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>CREATE (Crear)</h3>
+                        <p><strong>Usuarios:</strong> Registro con validaciones</p>
+                        <p><strong>Procesos:</strong> Archivo de expedientes</p>
+                        <p><strong>Clases:</strong> Creación de categorías</p>
+                        <p><strong>Anaqueles:</strong> Gestión de ubicaciones</p>
+                        <span class="status">COMPLETADO</span>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>READ (Consultar)</h3>
+                        <p><strong>Por ID:</strong> Búsqueda única</p>
+                        <p><strong>Listados:</strong> Todos los registros</p>
+                        <p><strong>Filtros:</strong> Por estado, clase, anaquel</p>
+                        <p><strong>Búsquedas:</strong> Por nombre, número</p>
+                        <span class="status">COMPLETADO</span>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>UPDATE (Actualizar)</h3>
+                        <p><strong>Datos:</strong> Modificación de información</p>
+                        <p><strong>Estados:</strong> Cambio de estados</p>
+                        <p><strong>Validaciones:</strong> Reglas de negocio</p>
+                        <p><strong>Auditoría:</strong> Historial de cambios</p>
+                        <span class="status">COMPLETADO</span>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>DELETE (Eliminar)</h3>
+                        <p><strong>Lógica:</strong> Desactivación de registros</p>
+                        <p><strong>Física:</strong> Eliminación permanente</p>
+                        <p><strong>Seguridad:</strong> Validaciones previas</p>
+                        <p><strong>Integridad:</strong> Verificación de relaciones</p>
+                        <span class="status">COMPLETADO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demostración -->
+            <div class="section">
+                <h2>🎮 Demostración del Sistema</h2>
+                <p>El sistema Java está funcionando correctamente. Aquí puedes ver los resultados de la demostración:</p>
+                
+                <button class="demo-button" onclick="mostrarResultados()">
+                    🚀 Ver Resultados de la Demostración
+                </button>
+                
+                <div id="resultados" class="resultados">
+=== INICIANDO SISTEMA S.A.C.S ===
+Sistema de Archivo Centro de Servicios
+Rama Judicial de Colombia
+
+[INFO] Base de datos inicializada correctamente
+
+--- DEMOSTRACIÓN DE FUNCIONALIDADES ---
+
+--- GESTIÓN DE USUARIOS ---
+[INFO] Iniciando registro de usuario: 87654321
+[INFO] Usuario creado exitosamente: 87654321
+✓ Usuario creado: María García López
+[INFO] Consultados 2 usuarios
+✓ Total de usuarios en el sistema: 2
+[INFO] Usuario actualizado exitosamente: 12345678
+✓ Usuario actualizado: 12345678
+
+--- GESTIÓN DE PROCESOS ARCHIVADOS ---
+[INFO] Iniciando archivo de proceso: 004
+[INFO] Proceso archivado exitosamente: 004
+✓ Proceso archivado: 004
+[INFO] Consultados 4 procesos archivados
+✓ Total de procesos archivados: 4
+[INFO] Encontrados 1 procesos para el nombre: Carlos
+✓ Procesos encontrados para 'Carlos': 1
+[INFO] Estado del proceso cambiado exitosamente: 1
+✓ Estado del proceso cambiado: 001
+
+--- AUTENTICACIÓN DE USUARIOS ---
+[INFO] Iniciando autenticación para: 12345678
+[INFO] Usuario autenticado exitosamente: 12345678
+✓ Autenticación exitosa: Administrador SACS
+  - Perfil: ADMINISTRADOR
+  - Email: admin@sacs.gov.co
+[INFO] Fallo en autenticación para: 12345678
+✓ Autenticación fallida correctamente con credenciales incorrectas
+
+--- ESTADÍSTICAS DEL SISTEMA ---
+[INFO] Estadísticas por estado obtenidas: {EN_CAJA=2, PRESTADO=2}
+✓ Estadísticas por estado:
+  - EN_CAJA: 2 procesos
+  - PRESTADO: 2 procesos
+✓ Procesos en caja: 2
+✓ Procesos prestados: 2
+
+=== SISTEMA S.A.C.S FINALIZADO ===
+                </div>
+            </div>
+
+            <!-- Funcionalidades del Sistema -->
+            <div class="section">
+                <h2>⚙️ Funcionalidades del Sistema</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Gestión de Usuarios</h3>
+                        <p>• Registro de usuarios con validaciones</p>
+                        <p>• Autenticación por ID/email</p>
+                        <p>• Perfiles: Admin, Usuario, Asistente</p>
+                        <p>• Encriptación de contraseñas</p>
+                        <span class="status">IMPLEMENTADO</span>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Archivo de Procesos</h3>
+                        <p>• Clasificación por clases (2008, 2009)</p>
+                        <p>• Organización por anaqueles</p>
+                        <p>• Estados: En caja, Prestado, Perdido</p>
+                        <p>• Búsquedas avanzadas</p>
+                        <span class="status">IMPLEMENTADO</span>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Base de Datos</h3>
+                        <p>• Conexión JDBC con MySQL/H2</p>
+                        <p>• Patrón Singleton para conexiones</p>
+                        <p>• Pool de conexiones</p>
+                        <p>• Scripts de inicialización</p>
+                        <span class="status">IMPLEMENTADO</span>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Logging y Monitoreo</h3>
+                        <p>• SLF4J con Logback</p>
+                        <p>• Logs de operaciones</p>
+                        <p>• Manejo de errores</p>
+                        <p>• Información de depuración</p>
+                        <span class="status">IMPLEMENTADO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instrucciones de Uso -->
+            <div class="section">
+                <h2>📋 Cómo Usar el Sistema</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Para Desarrolladores</h3>
+                        <p>1. Abrir proyecto en IDE</p>
+                        <p>2. Ejecutar SistemaSACS.java</p>
+                        <p>3. Ver logs en consola</p>
+                        <p>4. Modificar según necesidades</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Para Usuarios Finales</h3>
+                        <p>1. Sistema de autenticación</p>
+                        <p>2. Gestión de archivos</p>
+                        <p>3. Búsquedas y reportes</p>
+                        <p>4. Control de estados</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Para Administradores</h3>
+                        <p>1. Gestión de usuarios</p>
+                        <p>2. Configuración del sistema</p>
+                        <p>3. Monitoreo y logs</p>
+                        <p>4. Respaldo de datos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarResultados() {
+            const resultados = document.getElementById('resultados');
+            if (resultados.style.display === 'none' || resultados.style.display === '') {
+                resultados.style.display = 'block';
+            } else {
+                resultados.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

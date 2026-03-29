@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenida - S.A.C.S</title>
+  <link rel="stylesheet" href="css/estilos2.css">
+</head>
+<body>
+  <div class="encabezado">
+    <img src="images/1.png" alt="Logo Rama Judicial" class="logo">
+    <div class="titulo-institucional">
+      <h2>Sistema de Servicios Judiciales</h2>
+      <h3>Sistema Penal Acusatorio</h3>
+    </div>
+  </div>
+
+  <div class="formulario">
+    <h1>SISTEMA DE ARCHIVO CENTRO DE SERVICIOS<br><span>S.A.C.S</span></h1>
+
+    <!-- Selector de Caja -->
+    <div class="selector-caja">
+      <div class="caja-actual">
+        <h3 id="tituloCajaActual">📦 Caja Actual: <span id="nombreCajaActual">2008</span></h3>
+      </div>
+      <div class="selector-caja-controls">
+        <label for="selectorCaja">Cambiar Caja:</label>
+        <select id="selectorCaja" onchange="cambiarCaja()">
+          <option value="2008">📦 Caja 2008 - Procesos Penales</option>
+          <option value="2009">📦 Caja 2009 - Procesos Civiles</option>
+          <option value="2010">📦 Caja 2010 - Procesos Generales</option>
+        </select>
+        <button onclick="abrirModalNuevaCaja()" class="btn-nueva-caja">➕ Nueva Caja</button>
+        <button onclick="abrirModalBuscarCaja()" class="btn-buscar-caja">🔍 Buscar Caja</button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button onclick="abrirModalNuevaCarpeta()">Nueva Carpeta</button>
+      <button onclick="buscarProcesos()">Buscar</button>
+      <button onclick="guardarCarpeta()">Guardar Carpeta</button>
+      <button onclick="imprimirReporte()">Imprimir</button>
+      <button onclick="abrirPanelAdministracion()" class="btn-admin">⚙️ Administración</button>
+      <button onclick="salir()">Salir</button>
+    </div>
+
+    <div class="filtros">
+      <div class="campo">
+        <label>Información de la Caja Actual:</label>
+        <div class="info-caja-actual">
+          <span class="info-item">📂 Clase: <strong id="claseCajaActual">2008 - Penas</strong></span>
+          <span class="info-item">🗂️ Anaquel: <strong id="anaquelCajaActual">Anaquel 1</strong></span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="busqueda">Buscar:</label>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="busqueda" placeholder="Nombre o número interno (ej: 2008-150)">
+          <button type="button" onclick="buscarGlobal()" class="btn-buscar-caja">🔎 Buscar</button>
+          <button type="button" onclick="buscarSiguiente()" class="btn-buscar-caja">➡️ Siguiente</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Lista de Procesos Archivados</h2>
+    <div id="estadisticas" style="margin-bottom: 15px; padding: 10px; background: #e9ecef; border-radius: 5px;">
+      <strong>Estadísticas:</strong> <span id="totalProcesos">4</span> procesos totales | 
+      <span id="enCaja">2</span> en caja | <span id="prestados">2</span> prestados
+    </div>
+    <table id="tablaProcesos">
+      <thead>
+        <tr>
+          <th>Num INT</th>
+          <th>Procesado</th>
+          <th>Estado</th>
+          <th>Fecha Archivo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoTabla">
+        <!-- Los datos se cargarán dinámicamente -->
+      </tbody>
+    </table>
+
+    <p class="pie">
+      Av. Gran Colombia Palacio de Justicia Piso 2 Bloque A, Cúcuta<br>
+      Teléfono: 5745937 Telefax: 5753805<br>
+      Correo: censerjipcuc@cendoj.ramajudicial.gov.co
+    </p>
+  </div>
+
+  <!-- Modal para Nueva Carpeta -->
+  <div id="modalNuevaCarpeta" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <div class="modal-encabezado">
+        <h2>📁 Nueva Carpeta de Proceso</h2>
+        <span class="cerrar" onclick="cerrarModalNuevaCarpeta()">&times;</span>
+      </div>
+      
+      <div class="modal-cuerpo">
+        <form id="formNuevaCarpeta" onsubmit="crearNuevaCarpeta(event)">
+          <div class="modal-formulario-grid">
+            <!-- Columna Izquierda -->
+            <div class="modal-columna-izquierda">
+              <div class="campo-modal">
+                <label for="numeroInterno">Número Interno:</label>
+                <input type="text" id="numeroInterno" name="numeroInterno" required 
+                       placeholder="Ej: 2008-150" maxlength="20" 
+                       pattern="[0-9-]+" title="Solo números y guiones (ej: 2008-150)">
+                <small>Número interno del proceso</small>
+              </div>
+
+              
+
+              <div class="campo-modal">
+                <label for="estadoProceso">Estado Inicial:</label>
+                <select id="estadoProceso" name="estadoProceso" required>
+                  <option value="EN_CAJA">En caja</option>
+                  <option value="PRESTADO">Prestado</option>
+                  <option value="PERDIDO">Perdido</option>
+                  <option value="OTRO">Otro</option>
+                </select>
+                <small>Estado inicial del proceso</small>
+              </div>
+            </div>
+
+            <!-- Columna Derecha -->
+            <div class="modal-columna-derecha">
+              <div class="campo-modal">
+                <label for="nombreProcesado">Nombre del Procesado:</label>
+                <input type="text" id="nombreProcesado" name="nombreProcesado" required 
+                       placeholder="Ej: Juan Carlos Pérez" maxlength="100">
+                <small>Nombre completo de la persona</small>
+              </div>
+
+              
+            </div>
+
+            <!-- Campo de ancho completo -->
+            <div class="campo-modal-full">
+              <label for="observacionProceso">Observaciones:</label>
+              <textarea id="observacionProceso" name="observacionProceso" 
+                        placeholder="Observaciones adicionales sobre el proceso..." 
+                        maxlength="500" rows="2"></textarea>
+              <small>Información adicional relevante (opcional)</small>
+            </div>
+
+            <!-- Botones -->
+            <div class="modal-botones">
+              <button type="button" onclick="cerrarModalNuevaCarpeta()" class="btn-cancelar">Cancelar</button>
+              <button type="submit" class="btn-guardar">💾 Guardar Proceso</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Editar Proceso -->
+  <div id="modalEditarProceso" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <div class="modal-encabezado">
+        <h2>✏️ Editar Proceso Archivado</h2>
+        <span class="cerrar" onclick="cerrarModalEditarProceso()">&times;</span>
+      </div>
+      
+      <div class="modal-cuerpo">
+        <form id="formEditarProceso" onsubmit="actualizarProceso(event)">
+          <div class="modal-formulario-grid">
+            <!-- Columna Izquierda -->
+            <div class="modal-columna-izquierda">
+              <div class="campo-modal">
+                <label for="editNumeroInterno">Número Interno:</label>
+                <input type="text" id="editNumeroInterno" name="editNumeroInterno" required 
+                       placeholder="Ej: 005" maxlength="10" 
+                       pattern="[0-9]+" title="Solo números permitidos">
+                <small>Número interno del proceso</small>
+              </div>
+
+              <div class="campo-modal">
+                <label for="editClaseProceso">Clase de Archivo:</label>
+                <select id="editClaseProceso" name="editClaseProceso" required>
+                  <option value="">Seleccione una clase</option>
+                  <option value="1">2008 - Procesos Penales</option>
+                  <option value="2">2009 - Procesos Civiles</option>
+                </select>
+                <small>Clasificación del proceso</small>
+              </div>
+
+              <div class="campo-modal">
+                <label for="editEstadoProceso">Estado:</label>
+                <select id="editEstadoProceso" name="editEstadoProceso" required>
+                  <option value="EN_CAJA">En caja</option>
+                  <option value="PRESTADO">Prestado</option>
+                  <option value="PERDIDO">Perdido</option>
+                  <option value="OTRO">Otro</option>
+                </select>
+                <small>Estado actual del proceso</small>
+              </div>
+            </div>
+
+            <!-- Columna Derecha -->
+            <div class="modal-columna-derecha">
+              <div class="campo-modal">
+                <label for="editNombreProcesado">Nombre del Procesado:</label>
+                <input type="text" id="editNombreProcesado" name="editNombreProcesado" required 
+                       placeholder="Ej: Juan Carlos Pérez" maxlength="100">
+                <small>Nombre completo de la persona</small>
+              </div>
+
+              <div class="campo-modal">
+                <label for="editAnaquelProceso">Anaquel:</label>
+                <select id="editAnaquelProceso" name="editAnaquelProceso" required>
+                  <option value="">Seleccione un anaquel</option>
+                  <option value="1">Anaquel 1</option>
+                  <option value="2">Anaquel 2</option>
+                  <option value="3">Anaquel 3</option>
+                  <option value="4">Anaquel 4</option>
+                </select>
+                <small>Ubicación física del archivo</small>
+              </div>
+
+              <div class="campo-modal">
+                <label for="editFechaArchivo">Fecha de Archivo:</label>
+                <input type="date" id="editFechaArchivo" name="editFechaArchivo" required>
+                <small>Fecha cuando se archivó el proceso</small>
+              </div>
+            </div>
+
+            <!-- Campo de ancho completo -->
+            <div class="campo-modal-full">
+              <label for="editObservacionProceso">Observaciones:</label>
+              <textarea id="editObservacionProceso" name="editObservacionProceso" 
+                        placeholder="Observaciones adicionales sobre el proceso..." 
+                        maxlength="500" rows="2"></textarea>
+              <small>Información adicional relevante (opcional)</small>
+            </div>
+
+            <!-- Botones -->
+            <div class="modal-botones">
+              <button type="button" onclick="cerrarModalEditarProceso()" class="btn-cancelar">Cancelar</button>
+              <button type="submit" class="btn-guardar">💾 Actualizar Proceso</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Nueva Caja -->
+  <div id="modalNuevaCaja" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <div class="modal-encabezado">
+        <h2>📦 Crear Nueva Caja</h2>
+        <span class="cerrar" onclick="cerrarModalNuevaCaja()">&times;</span>
+      </div>
+      
+      <div class="modal-cuerpo">
+        <form id="formNuevaCaja" onsubmit="crearNuevaCaja(event)">
+          <div class="campo-modal">
+            <label for="codigoCaja">Código de Caja:</label>
+            <input type="text" id="codigoCaja" name="codigoCaja" required 
+                   placeholder="Ej: 2011" maxlength="10" 
+                   pattern="[0-9]+" title="Solo números permitidos">
+            <small>Código único para la nueva caja</small>
+          </div>
+
+          <div class="campo-modal">
+            <label for="claseCaja">Clase:</label>
+            <select id="claseCaja" name="claseCaja" required>
+              <option value="">Seleccione una clase</option>
+            </select>
+            <small>Clase de archivo para la caja</small>
+          </div>
+
+          <div class="campo-modal">
+            <label for="anaquelCaja">Anaquel:</label>
+            <select id="anaquelCaja" name="anaquelCaja" required>
+              <option value="">Seleccione un anaquel</option>
+            </select>
+            <small>Anaquel donde se ubicará la caja</small>
+          </div>
+
+          <div class="modal-botones">
+            <button type="button" onclick="cerrarModalNuevaCaja()" class="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn-guardar">📦 Crear Caja</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Lateral de Administración -->
+  <div id="panelAdministracion" class="panel-admin">
+    <div class="panel-header">
+      <h2>⚙️ Panel de Administración</h2>
+      <button onclick="cerrarPanelAdministracion()" class="btn-cerrar-panel">&times;</button>
+    </div>
+    
+    <div class="panel-content">
+      <!-- Gestión de Clases -->
+      <div class="seccion-admin">
+        <h3>📂 Gestión de Clases</h3>
+        <button onclick="abrirModalNuevaClase()" class="btn-agregar">➕ Nueva Clase</button>
+        <div class="lista-admin" id="listaClases">
+          <!-- Las clases se cargarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Gestión de Anaqueles -->
+      <div class="seccion-admin">
+        <h3>🗂️ Gestión de Anaqueles</h3>
+        <button onclick="abrirModalNuevoAnaquel()" class="btn-agregar">➕ Nuevo Anaquel</button>
+        <div class="lista-admin" id="listaAnaqueles">
+          <!-- Los anaqueles se cargarán dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay para cerrar panel -->
+  <div id="overlayPanel" class="overlay-panel" onclick="cerrarPanelAdministracion()"></div>
+
+  <!-- Modal para Nueva Clase -->
+  <div id="modalNuevaClase" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <div class="modal-encabezado">
+        <h2>📂 Crear Nueva Clase</h2>
+        <span class="cerrar" onclick="cerrarModalNuevaClase()">&times;</span>
+      </div>
+      
+      <div class="modal-cuerpo">
+        <form id="formNuevaClase" onsubmit="crearNuevaClase(event)">
+          <div class="campo-modal">
+            <label for="nombreClase">Nombre de la Clase:</label>
+            <input type="text" id="nombreClase" name="nombreClase" required 
+                   placeholder="Ej: Penas" maxlength="100">
+            <small>Descripción de la nueva clase</small>
+          </div>
+
+          <div class="modal-botones">
+            <button type="button" onclick="cerrarModalNuevaClase()" class="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn-guardar">📂 Crear Clase</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Nuevo Anaquel -->
+  <div id="modalNuevoAnaquel" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <div class="modal-encabezado">
+        <h2>🗂️ Crear Nuevo Anaquel</h2>
+        <span class="cerrar" onclick="cerrarModalNuevoAnaquel()">&times;</span>
+      </div>
+      
+      <div class="modal-cuerpo">
+        <form id="formNuevoAnaquel" onsubmit="crearNuevoAnaquel(event)">
+          <div class="campo-modal">
+            <label for="numeroAnaquel">Número de Anaquel:</label>
+            <input type="text" id="numeroAnaquel" name="numeroAnaquel" required 
+                   placeholder="Ej: 1" maxlength="10" 
+                   pattern="[0-9]+" title="Solo números permitidos">
+            <small>Número único para el nuevo anaquel</small>
+          </div>
+
+          <div class="modal-botones">
+            <button type="button" onclick="cerrarModalNuevoAnaquel()" class="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn-guardar">🗂️ Crear Anaquel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Buscar Caja -->
+  <div id="modalBuscarCaja" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <div class="modal-encabezado">
+        <h2>🔍 Buscar Caja</h2>
+        <span class="cerrar" onclick="cerrarModalBuscarCaja()">&times;</span>
+      </div>
+      
+      <div class="modal-cuerpo">
+        <form id="formBuscarCaja" onsubmit="buscarCaja(event)">
+          <div class="campo-modal">
+            <label for="numeroBuscarCaja">Número de Caja:</label>
+            <input type="text" id="numeroBuscarCaja" name="numeroBuscarCaja" required 
+                   placeholder="Ej: 2011" maxlength="10" 
+                   pattern="[0-9]+" title="Solo números permitidos">
+            <small>Ingrese el número de la caja a buscar</small>
+          </div>
+
+          <div class="campo-modal">
+            <label for="claseBuscarCaja">Clase:</label>
+            <select id="claseBuscarCaja" name="claseBuscarCaja" required>
+              <option value="">Seleccione una clase</option>
+            </select>
+            <small>Clase de la caja a buscar</small>
+          </div>
+
+          <div class="modal-botones">
+            <button type="button" onclick="cerrarModalBuscarCaja()" class="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn-guardar">🔍 Buscar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bienvenida.js"></script>
+</body>
+</html>
