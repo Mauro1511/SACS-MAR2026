@@ -1,4 +1,46 @@
 /**
+ * Elimina la caja actual y sus procesos
+ */
+function eliminarCajaActual() {
+  if (!cajaActual) {
+    alert('No hay caja seleccionada.');
+    return;
+  }
+  if (!cajasDisponibles[cajaActual]) {
+    alert('La caja seleccionada no existe.');
+    return;
+  }
+  if (!confirm(`¿Está seguro de eliminar la caja ${cajaActual} y todos sus procesos?`)) {
+    return;
+  }
+  // Eliminar caja y procesos
+  delete cajasDisponibles[cajaActual];
+  delete procesosPorCaja[cajaActual];
+  // Actualizar selector
+  const selector = document.getElementById('selectorCaja');
+  if (selector) {
+    const option = selector.querySelector(`option[value='${cajaActual}']`);
+    if (option) selector.removeChild(option);
+    // Seleccionar la primera caja disponible
+    const firstOption = selector.querySelector('option');
+    if (firstOption) {
+      selector.value = firstOption.value;
+      cajaActual = firstOption.value;
+    } else {
+      cajaActual = '';
+    }
+  }
+  // Actualizar UI y guardar
+  filtrarProcesos();
+  actualizarEstadisticas();
+  actualizarInfoCajaActual && actualizarInfoCajaActual();
+  guardarEstructuras();
+  // Actualizar nombre de caja actual
+  const nombreCajaElement = document.getElementById('nombreCajaActual');
+  if (nombreCajaElement) nombreCajaElement.textContent = cajaActual || 'Ninguna';
+  alert('Caja eliminada correctamente.');
+}
+/**
  * JavaScript para el panel principal del Sistema S.A.C.S
  * Gestión de procesos archivados
  * Autor: Sistema S.A.C.S
@@ -183,12 +225,13 @@ function cambiarEstado(id, nuevoEstado) {
  * Abre el modal para editar un proceso
  */
 function editarProceso(id) {
-  const proceso = procesosArchivados.find(p => p.id === id);
+  // Buscar el proceso en la caja actual
+  const procesosCaja = procesosPorCaja[cajaActual] || [];
+  const proceso = procesosCaja.find(p => p.id === id);
   if (!proceso) {
     alert('❌ Error: Proceso no encontrado');
     return;
   }
-  
   // Llenar el formulario con los datos del proceso
   document.getElementById('editNumeroInterno').value = proceso.numeroInterno;
   document.getElementById('editNombreProcesado').value = proceso.nombreProcesado;
@@ -197,17 +240,13 @@ function editarProceso(id) {
   document.getElementById('editEstadoProceso').value = proceso.estado;
   document.getElementById('editFechaArchivo').value = proceso.fechaArchivo;
   document.getElementById('editObservacionProceso').value = proceso.observacion || '';
-  
   // Guardar el ID del proceso para la actualización
   document.getElementById('formEditarProceso').setAttribute('data-proceso-id', id);
-  
   // Abrir el modal
   const modal = document.getElementById('modalEditarProceso');
   modal.style.display = 'block';
-  
   // Enfocar el primer campo
   document.getElementById('editNombreProcesado').focus();
-  
   console.log('Modal de edición abierto para proceso:', proceso.numeroInterno);
 }
 
@@ -252,23 +291,23 @@ function actualizarProceso(event) {
     return;
   }
   
+  // Trabajar sobre la caja actual
+  let procesosCaja = procesosPorCaja[cajaActual] || [];
   // Verificar que no exista otro proceso con el mismo número interno
-  const procesoExistente = procesosArchivados.find(p => p.numeroInterno === numeroInterno && p.id !== procesoId);
+  const procesoExistente = procesosCaja.find(p => p.numeroInterno === numeroInterno && p.id !== procesoId);
   if (procesoExistente) {
     alert('❌ Error: Ya existe otro proceso con el número interno ' + numeroInterno);
     return;
   }
-  
   // Encontrar y actualizar el proceso
-  const procesoIndex = procesosArchivados.findIndex(p => p.id === procesoId);
+  const procesoIndex = procesosCaja.findIndex(p => p.id === procesoId);
   if (procesoIndex === -1) {
     alert('❌ Error: Proceso no encontrado para actualizar');
     return;
   }
-  
   // Actualizar los datos del proceso
   const procesoActualizado = {
-    ...procesosArchivados[procesoIndex],
+    ...procesosCaja[procesoIndex],
     numeroInterno: numeroInterno,
     nombreProcesado: nombreProcesado,
     idClase: idClase,
@@ -279,14 +318,14 @@ function actualizarProceso(event) {
     fechaArchivo: fechaArchivo,
     observacion: observacion || 'Proceso actualizado desde el sistema web'
   };
-  
-  // Reemplazar el proceso en la lista
-  procesosArchivados[procesoIndex] = procesoActualizado;
-  
+  // Reemplazar el proceso en la lista de la caja actual
+  procesosCaja[procesoIndex] = procesoActualizado;
+  procesosPorCaja[cajaActual] = procesosCaja;
   // Actualizar la vista
   filtrarProcesos();
   actualizarEstadisticas();
-  
+  // Guardar cambios en localStorage
+  guardarEstructuras();
   // Cerrar modal
   cerrarModalEditarProceso();
   
@@ -310,11 +349,7 @@ function validarDatosEdicion(numeroInterno, nombreProcesado, idClase, idAnaquel,
     alert('❌ Error: El número interno debe tener al menos 3 caracteres');
     return false;
   }
-  
-  if (!/^\d+$/.test(numeroInterno)) {
-    alert('❌ Error: El número interno debe contener solo números');
-    return false;
-  }
+  // Se permite cualquier combinación de caracteres en número interno
   
   // Validar nombre del procesado
   if (!nombreProcesado || nombreProcesado.length < 2) {
@@ -359,11 +394,15 @@ function validarDatosEdicion(numeroInterno, nombreProcesado, idClase, idAnaquel,
  * Elimina un proceso
  */
 function eliminarProceso(id) {
-  const proceso = procesosArchivados.find(p => p.id === id);
+  // Buscar el proceso en la caja actual
+  let procesosCaja = procesosPorCaja[cajaActual] || [];
+  const proceso = procesosCaja.find(p => p.id === id);
   if (proceso && confirm(`¿Está seguro de eliminar el proceso ${proceso.numeroInterno}?`)) {
-    procesosArchivados = procesosArchivados.filter(p => p.id !== id);
+    // Eliminar el proceso de la caja actual
+    procesosPorCaja[cajaActual] = procesosCaja.filter(p => p.id !== id);
     filtrarProcesos();
     actualizarEstadisticas();
+    guardarEstructuras();
     console.log(`Proceso ${proceso.numeroInterno} eliminado`);
   }
 }

@@ -31,6 +31,7 @@
         </select>
         <button onclick="abrirModalNuevaCaja()" class="btn-nueva-caja">➕ Nueva Caja</button>
         <button onclick="abrirModalBuscarCaja()" class="btn-buscar-caja">🔍 Buscar Caja</button>
+        <button onclick="eliminarCajaActual()" class="btn-nueva-caja">🗑️ Eliminar Caja</button>
       </div>
     </div>
 
@@ -104,9 +105,9 @@
             <div class="modal-columna-izquierda">
               <div class="campo-modal">
                 <label for="numeroInterno">Número Interno:</label>
-                <input type="text" id="numeroInterno" name="numeroInterno" required 
-                       placeholder="Ej: 2008-150" maxlength="20" 
-                       pattern="[0-9-]+" title="Solo números y guiones (ej: 2008-150)">
+                  <input type="text" id="numeroInterno" name="numeroInterno" required 
+                    placeholder="Ej: 2008-150" maxlength="20" 
+                    title="Puede contener letras, números y caracteres">
                 <small>Número interno del proceso</small>
               </div>
 
@@ -171,9 +172,9 @@
             <div class="modal-columna-izquierda">
               <div class="campo-modal">
                 <label for="editNumeroInterno">Número Interno:</label>
-                <input type="text" id="editNumeroInterno" name="editNumeroInterno" required 
-                       placeholder="Ej: 005" maxlength="10" 
-                       pattern="[0-9]+" title="Solo números permitidos">
+                  <input type="text" id="editNumeroInterno" name="editNumeroInterno" required 
+                    placeholder="Ej: 005" maxlength="10" 
+                    title="Puede contener letras, números y caracteres">
                 <small>Número interno del proceso</small>
               </div>
 
