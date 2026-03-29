@@ -640,7 +640,9 @@ function inicializarSistema() {
  */
 function actualizarInterfazCaja() {
   const nombreCajaElement = document.getElementById('nombreCajaActual');
-  if (nombreCajaElement) {
+  if (nombreCajaElement && cajasDisponibles[cajaActual]) {
+    nombreCajaElement.textContent = cajasDisponibles[cajaActual].nombre;
+  } else if (nombreCajaElement) {
     nombreCajaElement.textContent = cajaActual;
   }
   
@@ -722,7 +724,11 @@ function cambiarCaja() {
     actualizarEstadisticas();
     resultadosBusqueda = [];
     indiceResultadoActual = -1;
-    
+    // Actualizar nombre de la caja actual en el encabezado
+    const nombreCajaElement = document.getElementById('nombreCajaActual');
+    if (nombreCajaElement && cajasDisponibles[cajaActual]) {
+      nombreCajaElement.textContent = cajasDisponibles[cajaActual].nombre;
+    }
     console.log('📦 Caja cambiada a:', cajaActual);
     mostrarMensajeExito(`✅ Cambiado a ${cajasDisponibles[cajaActual].nombre}`);
   }
